@@ -6,7 +6,7 @@ class BaseScraper:
         self.brewser = None
         self.context = None
 
-    def start_browser(self, headless=True):
+    def start_browser(self, headless=False):
         self.pw = sync_playwright().start()
         self.browser = self.pw.chromium.launch(headless=headless)
         self.context = self.browser.new_context()

@@ -15,6 +15,8 @@ class DBManager:
         CREATE TABLE IF NOT EXISTS tenders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT UNIQUE,
+        link TEXT UNIQUE,
+        expiary_date TEXT,
         SCRAPED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
         '''
@@ -22,11 +24,11 @@ class DBManager:
             conn.execute(query)
         
     def insert_tender(self, titles):
-        query = 'INSERT OR IGNORE INTO tenders (title, SCRAPED_AT) VALUES (?, ?)'
+        query = 'INSERT OR IGNORE INTO tenders (title, link, expiary_date, SCRAPED_AT) VALUES (?, ?, ?, ?)'
 
         with self._connect() as conn:
             cursor = conn.cursor()
-            data_to_insert = [(t.strip(), datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")) for t in titles]
+            data_to_insert = [(t['title'].strip(), t['link'], t['expiary_date'], datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")) for t in titles]
             cursor.executemany(query, data_to_insert)
             conn.commit()  
         
