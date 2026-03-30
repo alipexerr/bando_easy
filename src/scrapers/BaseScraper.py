@@ -3,8 +3,9 @@ from playwright.sync_api import sync_playwright
 class BaseScraper:
     def __init__(self, db_manager):
         self.db = db_manager
-        self.brewser = None
+        self.browser = None
         self.context = None
+        self.pw = None
 
     def start_browser(self, headless=True):
         self.pw = sync_playwright().start()
